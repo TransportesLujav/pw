@@ -9,7 +9,7 @@ function Icono({ children }: { children: ReactNode }) {
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className="size-5"
+      className="size-7"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.75"
@@ -82,7 +82,7 @@ const pestanas: { etiqueta: string; href: string; icono: ReactNode }[] = [
 ];
 
 export default function Navbar() {
-  const [expandido, setExpandido] = useState(true);
+  const [abierto, setAbierto] = useState(false);
   const [activo, setActivo] = useState("#inicio");
   const [oculto, setOculto] = useState(false);
   const ultimo = useRef(0);
@@ -129,11 +129,32 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = abierto ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [abierto]);
+
+  useEffect(() => {
+    if (!abierto) return;
+    const cerrar = (evento: KeyboardEvent) => {
+      if (evento.key === "Escape") setAbierto(false);
+    };
+    window.addEventListener("keydown", cerrar);
+    return () => window.removeEventListener("keydown", cerrar);
+  }, [abierto]);
+
+  const cerrarMenu = () => {
+    document.body.style.overflow = "";
+    setAbierto(false);
+  };
+
   return (
     <>
       <a
         href={flashQuotes}
-        className={`sticky top-0 z-40 block bg-[#d00000] px-4 py-2 text-center text-[13px] text-[#f6e7c4] transition-transform duration-300 sm:text-sm ${
+        className={`sticky top-0 z-40 block bg-[#d00000] px-4 py-2 pr-16 text-center text-[13px] text-[#f6e7c4] transition-transform duration-300 sm:text-sm ${
           oculto ? "pointer-events-none" : ""
         }`}
         style={{ transform: oculto ? "translateY(-100%)" : "translateY(0)" }}
@@ -141,71 +162,65 @@ export default function Navbar() {
         Cotiza tu carga en minutos con Flash Quote · Ir ahora →
       </a>
 
-      <aside
-        className={`fixed z-40 transition-[width] duration-300 right-3 bottom-3 left-3 md:top-1/2 md:bottom-auto md:left-auto md:-translate-y-1/2 ${
-          expandido ? "md:w-56" : "md:w-[4.75rem]"
+      <button
+        type="button"
+        className={`menu-boton fixed top-1.5 right-3 z-[60] flex size-10 items-center justify-center rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.18)] ${
+          abierto ? "bg-[#d00000] text-white" : "bg-white text-[#d00000]"
         }`}
+        aria-label={abierto ? "Cerrar menú" : "Menú"}
+        aria-expanded={abierto}
+        aria-controls="menu-principal"
+        onClick={() => (abierto ? cerrarMenu() : setAbierto(true))}
       >
-        <nav
-          aria-label="Principal"
-          className="rounded-[1.75rem] border border-[#d00000]/15 bg-white p-2 text-[#d00000] shadow-[0_16px_40px_rgba(208,0,0,0.12)] md:p-3"
-        >
-          <button
-            type="button"
-            className={`hidden w-full items-center gap-3 rounded-xl px-2 py-2 text-sm font-medium text-[#d00000] hover:bg-[#d00000]/5 md:flex ${
-              expandido ? "" : "justify-center"
-            }`}
-            aria-expanded={expandido}
-            onClick={() => setExpandido((valor) => !valor)}
-          >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#d00000]/10">
-              <Icono>
-                {expandido ? (
-                  <path d="M14 6 L18 12 L14 18 M6 12 H18" />
-                ) : (
-                  <path d="M10 6 L6 12 L10 18 M18 12 H6" />
-                )}
-              </Icono>
-            </span>
-            {expandido ? <span>Contraer</span> : null}
-          </button>
+        <span className={`menu-icono ${abierto ? "menu-icono-abierto" : ""}`}>
+          <span className="menu-linea menu-linea-1" />
+          <span className="menu-linea menu-linea-2" />
+          <span className="menu-linea menu-linea-3" />
+        </span>
+      </button>
 
-          <ul className="flex flex-row items-center justify-between gap-1 md:mt-2 md:flex-col md:items-stretch">
-            {pestanas.map((pestana) => {
-              const actual =
-                pestana.href === activo && pestana.etiqueta !== "Proyectos";
-              return (
-                <li key={pestana.etiqueta}>
-                  <a
-                    href={pestana.href}
-                    aria-current={actual ? "page" : undefined}
-                    aria-label={pestana.etiqueta}
-                    title={pestana.etiqueta}
-                    className={`flex items-center justify-center gap-3 rounded-xl px-2 py-2 text-sm transition-colors md:px-2 ${
-                      expandido ? "md:justify-start" : ""
-                    } ${
-                      actual
-                        ? "bg-[#d00000] font-medium text-white"
-                        : "text-[#d00000] hover:bg-[#d00000]/10"
-                    }`}
+      {abierto ? (
+        <div
+          id="menu-principal"
+          className="menu-panel fixed inset-0 z-50 flex flex-col bg-white text-[#d00000]"
+        >
+          <div
+            className="menu-fila flex items-center justify-between px-6 py-4 pr-16 sm:px-10"
+            style={{ animationDelay: "40ms" }}
+          >
+            <p className="text-sm font-medium tracking-[0.16em] uppercase">
+              Transportes Lujav
+            </p>
+          </div>
+          <nav aria-label="Principal" className="flex min-h-0 flex-1 flex-col">
+            <ul className="flex min-h-0 flex-1 flex-col">
+              {pestanas.map((pestana, indice) => {
+                const actual =
+                  pestana.href === activo && pestana.etiqueta !== "Proyectos";
+                return (
+                  <li
+                    key={pestana.etiqueta}
+                    className="menu-fila flex min-h-0 flex-1"
+                    style={{ animationDelay: `${120 + indice * 70}ms` }}
                   >
-                    <span
-                      className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${
-                        actual ? "bg-white/15" : "bg-[#d00000]/10"
+                    <a
+                      href={pestana.href}
+                      aria-current={actual ? "page" : undefined}
+                      onClick={cerrarMenu}
+                      className={`flex flex-1 items-center gap-4 border-t border-[#d00000]/10 px-6 text-3xl font-semibold tracking-[-0.03em] sm:px-10 sm:text-5xl ${
+                        actual ? "bg-[#d00000] text-white" : "hover:bg-[#d00000]/5"
                       }`}
                     >
                       {pestana.icono}
-                    </span>
-                    {expandido ? (
-                      <span className="hidden md:inline">{pestana.etiqueta}</span>
-                    ) : null}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </aside>
+                      {pestana.etiqueta}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      ) : null}
     </>
   );
 }

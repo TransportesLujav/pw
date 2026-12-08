@@ -40,7 +40,7 @@ export default function Clima() {
   return (
     <aside
       aria-label="Clima en Veracruz"
-      className="fixed right-3 bottom-24 z-30 rounded-2xl border border-[#d00000]/15 bg-white px-3 py-2 text-[#d00000] shadow-[0_16px_40px_rgba(208,0,0,0.12)] md:right-[16.5rem] md:bottom-4"
+      className="fixed right-3 bottom-24 z-30 rounded-2xl border border-[#d00000]/15 bg-white px-3 py-2 text-[#d00000] shadow-[0_16px_40px_rgba(208,0,0,0.12)] md:bottom-3"
     >
       <p className="text-[10px] font-medium tracking-[0.16em] uppercase">
         Veracruz
