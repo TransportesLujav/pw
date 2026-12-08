@@ -15,6 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.transporteslujav.com.mx"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Transportes Lujav",
   description:
     "Transportes Lujav. Más de 30 años moviendo carga pesada, sobredimensionada y de proyecto, con flota propia y servicio 24/7.",
