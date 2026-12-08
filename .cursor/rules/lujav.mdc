@@ -1,0 +1,12 @@
+---
+description: Datos de Transportes Lujav y cómo armar las secciones del sitio
+alwaysApply: true
+---
+
+# Transportes Lujav
+
+Antes de escribir o cambiar textos del sitio, lee `info.txt` en la raíz del proyecto. Usa solo datos que aparezcan ahí: servicios, flota, trayectoria, contacto y horarios. No inventes cifras, teléfonos, clientes ni servicios.
+
+El nombre de la empresa es Transportes Lujav.
+
+Cada sección de la página va en su propio componente, dentro de `src/components/`.

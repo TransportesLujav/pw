@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.reveal-line > span {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="in"] .reveal-line > span {
+  transform: translateY(0);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(1.35rem);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="in"].reveal-fade {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-shift {
+  transform: translateY(1.75rem);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="in"].reveal-shift {
+  transform: none;
+}
+
+.logo-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 3.5rem;
+  animation: logo-marquee 48s linear infinite;
+}
+
+.logo-marquee-item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 3.25rem;
+}
+
+.logo-marquee-item img {
+  height: 2.6rem;
+  width: auto;
+  max-width: 9.5rem;
+  object-fit: contain;
+}
+
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line > span,
+  .reveal-fade,
+  .reveal-shift,
+  [data-reveal="out"].reveal-fade,
+  [data-reveal="out"].reveal-shift {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .logo-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .logo-marquee-item[aria-hidden="true"] {
+    display: none;
+  }
+}
