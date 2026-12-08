@@ -76,12 +76,12 @@ const iconos = [
 export default function Footer() {
   return (
     <footer className="bg-white font-sans">
-      <Reveal className="overflow-hidden rounded-t-[1.75rem] rounded-b-none bg-black px-6 pt-14 text-white sm:rounded-t-[2.5rem] sm:px-10 lg:px-16">
+      <Reveal className="bg-white px-6 pt-14 text-[#d00000] sm:px-10 lg:px-16">
         <div className="flex flex-col items-center gap-12">
           <div className="grid w-full max-w-4xl gap-10 text-center sm:grid-cols-3">
             {columnas.map((columna) => (
               <nav key={columna.titulo} aria-label={columna.titulo}>
-                <p className="text-sm font-medium tracking-[0.16em] text-white/45 uppercase">
+                <p className="text-sm font-medium tracking-[0.16em] text-[#d00000] uppercase">
                   {columna.titulo}
                 </p>
                 <ul className="mt-5 space-y-3">
@@ -89,7 +89,7 @@ export default function Footer() {
                     <li key={enlace.etiqueta}>
                       <a
                         href={enlace.href}
-                        className="text-sm leading-6 text-white/75 hover:text-white"
+                        className="text-sm leading-6 text-[#d00000] hover:text-[#d00000]"
                       >
                         {enlace.etiqueta}
                       </a>
@@ -105,7 +105,7 @@ export default function Footer() {
                 <a
                   href={icono.href}
                   aria-label={icono.etiqueta}
-                  className="flex size-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-black"
+                  className="flex size-10 items-center justify-center rounded-full border border-[#d00000]/30 text-[#d00000] transition-colors hover:bg-[#d00000] hover:text-white"
                 >
                   {icono.icono}
                 </a>
@@ -113,7 +113,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-        <p className="mt-16 pb-2 text-center text-[clamp(1.85rem,8.6vw,10rem)] leading-none font-semibold tracking-[-0.055em] whitespace-nowrap text-white">
+        <p className="mt-16 pb-2 text-center text-[clamp(1.85rem,8.6vw,10rem)] leading-none font-semibold tracking-[-0.055em] whitespace-nowrap text-[#d00000]">
           Transportes Lujav
         </p>
       </Reveal>

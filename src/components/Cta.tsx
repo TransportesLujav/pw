@@ -52,7 +52,7 @@ export default function Cta() {
   return (
     <section
       id="contacto"
-      className="bg-white px-3 pb-3 font-sans sm:px-4 sm:pb-4"
+      className="scroll-mt-24 bg-white px-3 pb-3 font-sans sm:px-4 sm:pb-4"
     >
       <Reveal className="relative overflow-hidden rounded-[1.75rem] bg-[#8d1a28] text-white sm:rounded-[2.5rem]">
         <Image

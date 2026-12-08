@@ -20,7 +20,7 @@ function ArrowIcon() {
 
 export default function Hero() {
   return (
-    <section className="flex h-svh bg-white p-3 font-sans sm:p-4">
+    <section id="inicio" className="flex h-[calc(100svh-2.5rem)] bg-white p-3 font-sans sm:p-4">
       <Reveal
         waitForIntro
         variant="shift"
@@ -35,7 +35,7 @@ export default function Hero() {
           className="object-cover object-[58%_center]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
-        <div className="relative flex h-full max-w-3xl flex-col justify-center px-6 py-16 sm:px-10 lg:px-16">
+        <div className="relative flex h-full max-w-3xl flex-col justify-center px-6 py-16 sm:px-10 md:pr-56 lg:pl-16 lg:pr-60">
           <RevealLines
             as="h1"
             waitForIntro

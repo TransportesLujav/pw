@@ -75,7 +75,7 @@ export default function Servicios() {
   return (
     <section
       id="servicios"
-      className="bg-white px-3 pb-3 font-sans text-[#171717] sm:px-4 sm:pb-4"
+      className="scroll-mt-24 bg-white px-3 pb-3 font-sans text-[#171717] sm:px-4 sm:pb-4"
     >
       <Reveal className="overflow-hidden rounded-[1.75rem] bg-[#f7f7f7] px-6 py-14 sm:rounded-[2.5rem] sm:px-10 sm:py-16 lg:px-16">
         <RevealLines
