@@ -48,6 +48,13 @@ export default function Empresas() {
               Navieras, industria y logística que mueven su carga con
               Transportes Lujav.
             </p>
+            <a
+              href="/nosotros"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white"
+            >
+              Ver nosotros
+              <span aria-hidden="true">→</span>
+            </a>
           </Reveal>
         </div>
         <Reveal

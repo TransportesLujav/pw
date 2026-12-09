@@ -86,6 +86,13 @@ export default function Servicios() {
           <p className="mt-5 max-w-xl text-base leading-7 text-[#171717]/65">
             Almacén, equipo especializado y transporte para mover la carga.
           </p>
+          <a
+            href="/servicios"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#d00000]"
+          >
+            Ver servicios
+            <span aria-hidden="true">→</span>
+          </a>
         </Reveal>
         <div className="mt-12 overflow-hidden rounded-[1.5rem] bg-white">
           {servicios.map((servicio, index) => {

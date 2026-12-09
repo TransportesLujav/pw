@@ -4,10 +4,10 @@ const columnas = [
   {
     titulo: "Acceso rápido",
     enlaces: [
-      { etiqueta: "Nosotros", href: "#servicios" },
-      { etiqueta: "Proyectos", href: "#servicios" },
-      { etiqueta: "FlasH Quotes", href: "#servicios" },
-      { etiqueta: "Contacto", href: "#servicios" },
+      { etiqueta: "Nosotros", href: "/#servicios" },
+      { etiqueta: "Proyectos", href: "/proyectos" },
+      { etiqueta: "FlasH Quotes", href: "/flash-quote" },
+      { etiqueta: "Contacto", href: "/contacto" },
     ],
   },
   {
